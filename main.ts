@@ -1,5 +1,6 @@
 // Bulk IBAN checksum validator: one answer line per input line.
-// Revision: validation order re-checked against the brief examples.
+// Revision: validation order re-checked against the brief examples;
+// the mod-97 walk handles letters as two digits without building strings.
 // Spaces are removed and the rest upper-cased; a line whose first two
 // characters are not both A-Z answers "XX INVALID".  Otherwise it is
 // valid when it is 15-34 characters, matches /^[A-Z]{2}\d{2}[A-Z0-9]+$/,
