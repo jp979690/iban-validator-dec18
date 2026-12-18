@@ -1,4 +1,5 @@
 // Bulk IBAN checksum validator: one answer line per input line.
+// Revision: validation order re-checked against the brief examples.
 // Spaces are removed and the rest upper-cased; a line whose first two
 // characters are not both A-Z answers "XX INVALID".  Otherwise it is
 // valid when it is 15-34 characters, matches /^[A-Z]{2}\d{2}[A-Z0-9]+$/,
@@ -17,8 +18,8 @@ function check(raw: string): string {
   const b = s.charCodeAt(1);
   const isLetter = (x: number) => x >= 65 && x <= 90;
   if (!isLetter(a) || !isLetter(b)) return "XX INVALID";
-  const cc = s.slice(0, 2);
   const n = s.length;
+  const cc = s.slice(0, 2);
   if (n < 15 || n > 34) return cc + " INVALID";
   const d0 = s.charCodeAt(2);
   const d1 = s.charCodeAt(3);
