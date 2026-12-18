@@ -25,6 +25,7 @@ function check(raw: string): string {
   const d0 = s.charCodeAt(2);
   const d1 = s.charCodeAt(3);
   if (d0 < 48 || d0 > 57 || d1 < 48 || d1 > 57) return cc + " INVALID";
+  // Incremental remainder: no big integers, no rearranged copy.
   let rem = 0;
   // Walk the rearranged string: positions 4..n-1, then 0..3.
   for (let k = 0; k < n; k++) {
